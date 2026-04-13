@@ -1,0 +1,21 @@
+---
+title: "Voting and Postcards"
+author: "Alec Rogers"
+format: html
+execute: 
+  echo: false
+---
+
+```{r}
+#| message: false
+library(tidyverse)
+library(primer.data)
+library(tidymodels)
+library(broom)
+```
+
+A common campaign strategy is to send postcards to voters. Using data from a field study during the 2006 Michigan primary election, we seek to understand the causal effect of various postcard messaging strategies. As our data come from 2006 Michigan registered voters who participated in a field study, our findings are limited in their applicability to a Texas gubernatorial election.
+
+$$P(Y = 1) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_n X_n)}}$$
+
+with $Y \sim \text{Bernoulli}(\rho)$ where $\rho$ is the probability above.
