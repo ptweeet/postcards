@@ -12,6 +12,24 @@ library(tidyverse)
 library(primer.data)
 library(tidymodels)
 library(broom)
+library(easystats)
+
+x <- shaming |> 
+  mutate(civ_engage = primary_00 + primary_02 + primary_04 + 
+               general_00 + general_02 + general_04) |> 
+  select(primary_06, treatment, sex, age, civ_engage) |> 
+  mutate(voter_class = factor(
+    case_when(
+      civ_engage %in% c(5, 6) ~ "Always Vote",
+      civ_engage %in% c(3, 4) ~ "Sometimes Vote",
+      civ_engage %in% c(1, 2) ~ "Rarely Vote"),
+         levels = c("Rarely Vote", 
+                    "Sometimes Vote", 
+                    "Always Vote"))) |>
+  mutate(voted = as.factor(primary_06))
+
+fit_vote <- logistic_reg(engine = "glm") |>
+  fit(voted ~ age + sex + treatment * voter_class, data = x)
 ```
 
 A common campaign strategy is to send postcards to voters. Using data from a field study during the 2006 Michigan primary election, we seek to understand the causal effect of various postcard messaging strategies. As our data come from 2006 Michigan registered voters who participated in a field study, our findings are limited in their applicability to a Texas gubernatorial election.
@@ -19,3 +37,4 @@ A common campaign strategy is to send postcards to voters. Using data from a fie
 $$P(Y = 1) = \frac{1}{1 + e^{-(\beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_n X_n)}}$$
 
 with $Y \sim \text{Bernoulli}(\rho)$ where $\rho$ is the probability above.
+
